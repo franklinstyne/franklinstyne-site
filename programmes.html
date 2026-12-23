@@ -233,5 +233,9 @@
     l.addEventListener('click',function(e){if(e.target.closest('a')){l.classList.remove('open');b.setAttribute('aria-expanded','false');}});}
 })();
 </script>
+<script>
+/* Re-scroll to a linked section once images and fonts have loaded, so late layout shifts do not leave visitors near the top. */
+window.addEventListener('load',function(){if(!location.hash)return;var el=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(el)setTimeout(function(){var h=document.querySelector('header'),off=(h&&getComputedStyle(h).position==='sticky')?h.offsetHeight+8:8;window.scrollTo({top:el.getBoundingClientRect().top+window.pageYOffset-off,behavior:'auto'});},60);});
+</script>
 </body>
 </html>
